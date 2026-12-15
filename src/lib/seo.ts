@@ -1,9 +1,9 @@
-export const SITE_URL = "https://main267.lovable.app";
+export const SITE_URL = "https://vrarchitechs.pages.dev";
 
 type SeoInput = {
   title: string;
   description: string;
-  path: "/" | "/work" | "/services" | "/about" | "/contact";
+  path: "/" | "/work" | "/services" | "/about" | "/contact" | `/work/${string}`;
   image?: string;
   imageAlt?: string;
 };
@@ -27,8 +27,6 @@ export function seoHead({ title, description, path, image, imageAlt }: SeoInput)
       ...(shareImage
         ? [
             { property: "og:image", content: shareImage },
-            { property: "og:image:width", content: "1200" },
-            { property: "og:image:height", content: "630" },
             { property: "og:image:alt", content: shareImageAlt },
             { name: "twitter:image", content: shareImage },
             { name: "twitter:image:alt", content: shareImageAlt },

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+
 import { SiteLayout } from "@/components/site/SiteChrome";
 import { WorkSection } from "@/components/site/Sections";
-import type { Filter } from "@/content/portfolio";
+import { filters } from "@/content/portfolio";
 import { seoHead } from "@/lib/seo";
 
 const workSeo = seoHead({
@@ -15,15 +15,19 @@ const workSeo = seoHead({
 });
 
 export const Route = createFileRoute("/work")({
+  validateSearch: (search: Record<string, unknown>) => {
+    const filter = filters.find((f) => f === search["filter"]);
+    return filter ? { filter } : {};
+  },
   head: () => workSeo,
   component: WorkPage,
 });
 
 function WorkPage() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const { filter = "All" } = Route.useSearch();
   return (
     <SiteLayout>
-      <WorkSection filter={filter} onFilterChange={setFilter} standalone />
+      <WorkSection filter={filter} standalone />
     </SiteLayout>
   );
 }

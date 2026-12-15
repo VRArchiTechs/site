@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowRight, Instagram, Mail } from "lucide-react";
-import { socials } from "@/content/portfolio";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { contactEmail, socials, services, findProject } from "@/content/portfolio";
 
 /** Angled shadow facet: soft light and shadow planes following the V's diagonal, giving the wall depth with no literal letters. */
 function MonogramBackdrop() {
@@ -22,127 +22,207 @@ function MonogramBackdrop() {
       />
       <div
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 15% 20%, color-mix(in oklab, var(--bone) 4%, transparent), transparent 60%)" }}
+        style={{
+          background:
+            "radial-gradient(ellipse at 15% 20%, color-mix(in oklab, var(--bone) 4%, transparent), transparent 60%)",
+        }}
       />
     </div>
   );
 }
 
-export function ContactSection({ standalone = false }: { standalone?: boolean }) {
+const fields = [
+  { name: "name", text: "Name", type: "text", hint: "Your name", required: true },
+  { name: "email", text: "Email", type: "email", hint: "you@example.com", required: true },
+  { name: "phone", text: "Phone", type: "tel", hint: "With country code", required: false },
+  {
+    name: "budget",
+    text: "Budget range",
+    type: "text",
+    hint: "Amount and currency",
+    required: false,
+  },
+  { name: "link", text: "Reference link", type: "url", hint: "https://…", required: false },
+];
+const label = "block text-xs uppercase tracking-[0.13em] text-bone/90";
+const control = "mt-3 block w-full bg-transparent text-base text-bone placeholder:text-bone/70";
+const button =
+  "inline-flex items-center justify-center gap-2 border border-bone/50 px-5 py-3 text-sm transition-colors hover:bg-linen hover:text-espresso";
+export function ContactSection({
+  standalone = false,
+  reference = "",
+}: {
+  standalone?: boolean;
+  reference?: string;
+}) {
   const Heading = standalone ? "h1" : "h2";
-  const services = ["Architecture", "Structural Design", "Interior Design", "Visualisation"];
-  const [sent, setSent] = useState(false);
-  const label = "text-[10px] tracking-[0.3em] text-bone/45 uppercase";
-  const field = "mt-3 w-full bg-transparent text-base text-bone outline-hidden placeholder:text-bone/35";
-  const cell = "block border-b border-bone/15 px-0 py-6 transition-colors focus-within:border-bone/50 md:px-7";
-  const links = [
-    ...socials.map((s) => ({ label: s.label, href: s.href, Icon: s.label === "Instagram" ? Instagram : null })),
-    { label: "Email", href: "mailto:ahirvishnu111@gmail.com", Icon: Mail },
-  ];
-
+  const related = findProject(reference);
+  const service = services.find((s) => s.filter === related?.category);
+  const [notice, setNotice] = useState("");
   return (
-    <section id="contact" className={`relative overflow-hidden bg-forest-deep text-bone ${standalone ? "pt-16 md:pt-20" : ""}`}>
+    <section
+      id="contact"
+      className={"relative overflow-hidden bg-forest-deep text-bone " + (standalone ? "pt-20" : "")}
+    >
       <MonogramBackdrop />
-      <div className="relative mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="relative mx-auto grid max-w-[1520px] gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-2 lg:gap-14 lg:px-16">
         <div>
-          <p className={label}>Contact</p>
-          <Heading className="mt-5 text-5xl font-light tracking-[-0.03em] md:text-6xl">
-            Start a <span className="font-medium text-bone/70">project</span>
+          <p className={label}>Get in touch</p>
+          <Heading className="mt-7 text-[clamp(1.7rem,7.9vw,3.9rem)] leading-[1.09] font-light tracking-[-0.05em] lg:text-[clamp(2rem,3.75vw,3.9rem)]">
+            Let’s design something
+            <br />
+            <span className="font-medium">timeless, together.</span>
           </Heading>
-          <p className="mt-7 max-w-md text-base text-bone/60">Planning a home, a facade or an interior? Share the site, scale and timeline — every project is resolved from plan to handover.</p>
-          <dl className="mt-12 grid gap-7 sm:grid-cols-2">
-            <div>
-              <dt className={label}>Email</dt>
-              <dd className="mt-2">
-                <a href="mailto:ahirvishnu111@gmail.com" className="link-underline break-all">
-                  ahirvishnu111@gmail.com
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className={label}>Phone</dt>
-              <dd className="mt-2">
-                <a href="tel:+919099951391" className="link-underline">
-                  +91 90999 51391
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className={label}>Based in</dt>
-              <dd className="mt-2">Gandhinagar, Gujarat</dd>
-            </div>
-            <div>
-              <dt className={label}>Available for</dt>
-              <dd className="mt-2">Projects worldwide</dd>
-            </div>
-          </dl>
-          <div className="mt-10">
-            <p className={label}>Follow</p>
-            <ul className="mt-4 flex flex-wrap gap-2.5">
-              {links.map(({ label: name, href, Icon }) => (
-                <li key={name}>
-                  <a
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 border border-bone/20 px-4 py-2.5 text-[12px] tracking-[0.12em] text-bone/85 transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-forest-deep"
-                  >
-                    {Icon ? <Icon className="h-3.5 w-3.5" /> : <span className="text-[11px] font-bold">P</span>}
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-bone/85">
+            Tell us what you’re planning, where it’s located and when you’d like to begin.
+          </p>
+          <div className="mt-10 flex flex-col items-start gap-3 text-lg">
+            <a href={"mailto:" + contactEmail} className="hover:underline">
+              {contactEmail}
+            </a>
+            <a href="tel:+919099951391" className="hover:underline">
+              +91 90999 51391
+            </a>
+            <p className="text-base text-bone/85">Gandhinagar, Gujarat · Available worldwide</p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-5 text-sm">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                {s.label}
+                <ArrowUpRight size={16} />
+              </a>
+            ))}
+            <a
+              href="https://wa.me/919099951391"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:underline"
+            >
+              WhatsApp <MessageCircle size={16} />
+            </a>
           </div>
         </div>
-        {sent ? (
-          <div className="flex flex-col justify-center border-t border-bone/20 pt-10" role="status">
-            <h3 className="text-3xl font-light">Thank you.</h3>
-            <p className="mt-3 font-serif text-lg italic text-bone/60">Your message has been noted — we'll be in touch within 24 hours.</p>
-          </div>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
-          >
-            <div className="grid md:grid-cols-2">
-              <label className={`${cell} md:border-r md:pl-0`}>
-                <span className={label}>Name</span>
-                <input required name="name" placeholder="Your name" className={field} />
-              </label>
-              <label className={cell}>
-                <span className={label}>Email</span>
-                <input required type="email" name="email" placeholder="your@email.com" className={field} />
-              </label>
-            </div>
-            <label className={`${cell} md:pl-0`}>
-              <span className={label}>Project type</span>
-              <select name="type" defaultValue="" className={`${field} [&>option]:text-espresso`}>
-                <option value="" disabled>
-                  Select
-                </option>
-                {services.map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
+        <form
+          className="grid content-start gap-x-6 gap-y-7 sm:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            const type = String(data.get("type") || "General");
+            const message = [
+              type,
+              ...fields.map((f) => (data.get(f.name) ? f.text + ": " + data.get(f.name) : "")),
+              String(data.get("message") || ""),
+            ]
+              .filter(Boolean)
+              .join("\n");
+            const target = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+            if (target === "copy") {
+              navigator.clipboard?.writeText(message).then(
+                () => setNotice("Enquiry copied. Paste it into your email or chat."),
+                () => setNotice("Copy unavailable. Please select the details manually."),
+              );
+              if (!navigator.clipboard)
+                setNotice("Copy unavailable. Please select the details manually.");
+              return;
+            }
+            setNotice(
+              "Complete sending in your app. If it didn’t open, copy your enquiry and use the contact details here.",
+            );
+            if (target === "whatsapp")
+              window.open(
+                "https://wa.me/919099951391?text=" + encodeURIComponent(message),
+                "_blank",
+                "noopener,noreferrer",
+              );
+            else
+              window.location.href =
+                "mailto:" +
+                contactEmail +
+                "?subject=" +
+                encodeURIComponent(type + " enquiry") +
+                "&body=" +
+                encodeURIComponent(message);
+          }}
+        >
+          {fields.map((f) => (
+            <label key={f.name} className="min-w-0 border-b border-bone/40 pb-3">
+              <span className={label}>
+                {f.text}
+                {!f.required && (
+                  <small className="ml-2 text-xs tracking-normal normal-case opacity-85">
+                    Optional
+                  </small>
+                )}
+              </span>
+              <input
+                type={f.type}
+                name={f.name}
+                className={control}
+                required={f.required}
+                placeholder={f.hint}
+                maxLength={f.type === "url" ? 300 : 100}
+              />
             </label>
-            <label className={`${cell} md:pl-0`}>
-              <span className={label}>Tell us about your project</span>
-              <textarea name="message" rows={4} placeholder="Location, scale, timeline, any references…" className={`${field} resize-none`} />
-            </label>
-            <div className="mt-8 flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
-              <span className="text-[10px] tracking-[0.3em] text-bone/40 uppercase">Response within 24h</span>
+          ))}
+          <label className="min-w-0 border-b border-bone/40 pb-3">
+            <span className={label}>Project type</span>
+            <select
+              defaultValue={service?.name ?? ""}
+              name="type"
+              className={control + " [&>option]:text-espresso"}
+            >
+              <option value="">Choose a service</option>
+              {services.map((s) => (
+                <option key={s.name}>{s.name}</option>
+              ))}
+              <option>Other</option>
+            </select>
+          </label>
+          <label className="border-b border-bone/40 pb-2 sm:col-span-2">
+            <span className={label}>Tell us about your project</span>
+            <textarea
+              name="message"
+              placeholder="Location, size and timeline…"
+              defaultValue={
+                related ? "I’m interested in a project like " + related.title + ". " : ""
+              }
+              rows={3}
+              maxLength={750}
+              required
+              className={control}
+            />
+          </label>
+          <div className="sm:col-span-2">
+            <p className="mb-4 text-sm text-bone/85">
+              Review your draft and press Send in your email app or WhatsApp.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <button className={button + " bg-bone text-espresso"} value="email" type="submit">
+                Open email <ArrowUpRight size={17} />
+              </button>
+              <button className={button} value="whatsapp" type="submit">
+                Open WhatsApp <MessageCircle size={17} />
+              </button>
               <button
+                className="p-2 text-sm underline underline-offset-4"
+                value="copy"
                 type="submit"
-                className="inline-flex items-center gap-3 border border-bone/30 px-9 py-4 text-[11px] tracking-[0.28em] uppercase transition-colors hover:border-bone hover:bg-bone hover:text-espresso"
+                formNoValidate
               >
-                Send message <ArrowRight className="h-4 w-4" />
+                Copy enquiry
               </button>
             </div>
-          </form>
-        )}
+            <p className="mt-3 text-sm" role="status">
+              {notice}
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   );

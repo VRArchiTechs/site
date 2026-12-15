@@ -6,10 +6,10 @@ import { seoHead } from "@/lib/seo";
 const aboutSeo = seoHead({
   title: "About Vishnu Ahir | VR ArchiTechs",
   description:
-    "Meet Vishnu Ahir, an engineer and architecture designer in Gandhinagar who brings planning, structure, interiors, material studies and visualisation together.",
+    "Meet Vishnu Ahir, an civil engineer and designer in Gandhinagar who brings planning, structure, interiors, material studies and visualisation together.",
   path: "/about",
   image: "/images/social/about.webp",
-  imageAlt: "Vishnu Ahir, engineer and architecture designer at VR ArchiTechs",
+  imageAlt: "Vishnu Ahir, civil engineer and designer at VR ArchiTechs",
 });
 
 export const Route = createFileRoute("/about")({

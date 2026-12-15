@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://main267.lovable.app/sitemap.xml
+Sitemap: https://vrarchitechs.pages.dev/sitemap.xml

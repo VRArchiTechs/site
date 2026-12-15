@@ -1,125 +1,187 @@
 import { gallery, imageSize, render } from "./renders";
 
-export type Category = "Exterior" | "Interior" | "Visualisation" | "Commercial";
-export type Filter = "All" | Category;
-
-export type Project = {
-  title: string;
-  location: string;
-  year: string;
-  type: string;
-  category: Category;
-  summary: string;
-  scope?: string;
-  tags?: string[];
-  image: string;
-  width: number;
-  height: number;
-  images: string[];
-};
-
 export const logoMark = render("logo-mark.webp");
 export const heroImage = render("landing/landing-image.webp");
 export const portraitImage = render("profile/vishnu.webp");
+export const heroAlt = "A sunlit living room with a curved sofa, oak panelling and red sculpture";
 
-export const projects: Project[] = [
+export const filters = ["All", "Exterior", "Interior", "Visualisation"] as const;
+export type Filter = (typeof filters)[number];
+export type MediaKind = "Renders" | "Drawings" | "Site photos";
+export type Frame = { src: string; kind: MediaKind; caption: string };
+
+export const services = [
   {
+    name: "Architectural Design",
+    filter: "Exterior",
+    description:
+      "House plans, elevations and working drawings shaped by the site and how you live.",
+  },
+  {
+    name: "Interior Design",
+    filter: "Interior",
+    description:
+      "Room layouts, custom furniture, lighting and finishes, down to the joinery details.",
+  },
+  {
+    name: "Structural Design",
+    filter: "Structure",
+    description:
+      "Structural planning and detailing coordinated with the layout, spans and openings.",
+  },
+  {
+    name: "Architectural Visualisation",
+    filter: "Visualisation",
+    description:
+      "Interior and exterior renders and walkthroughs for homeowners and design studios.",
+  },
+] as const;
+
+type Entry = {
+  title: string;
+  folder: string;
+  location: string;
+  year: string;
+  type: string;
+  category: Exclude<Filter, "All">;
+  scope: string;
+  summary: string;
+  frames: [MediaKind, string][];
+};
+function project({ folder, frames, ...details }: Entry) {
+  const sources = gallery(folder);
+  if (!sources.length || sources.length !== frames.length)
+    throw new Error("Check gallery captions for " + folder);
+  const images: Frame[] = frames.map(([kind, caption], i) => ({ src: sources[i]!, kind, caption }));
+  const image = sources[0]!;
+  const slug = folder.split("/")[1]!;
+  return { ...details, images, image, slug, ...imageSize(image) };
+}
+export type Project = ReturnType<typeof project>;
+
+export const villa = project({
+  folder: "work/harekrushna-villa",
+  title: "Harekrushna Villa",
+  location: "Radhanpur",
+  year: "2026",
+  type: "Completed · G+1 villa",
+  category: "Exterior",
+  scope: "Architecture · Structure · Interiors",
+  summary:
+    "A deep verandah frames the entrance to this family home in Radhanpur. The line of the columns carries through to the balcony above. We developed the plans, structure, interior details and construction drawings together.",
+  frames: [
+    ["Renders", "Front elevation with the proposed ivory finish"],
+    ["Drawings", "Ground floor plan and entrance verandah"],
+    ["Drawings", "First floor plan and balcony"],
+    ["Site photos", "Foundation layout on site"],
+    ["Site photos", "Column reinforcement at the foundations"],
+    ["Site photos", "Construction of the front pediment"],
+    ["Site photos", "Concrete frame and verandah"],
+    ["Site photos", "Completed façade in Radhanpur"],
+    ["Renders", "Dining area and curved partition"],
+    ["Renders", "Media wall and recessed lighting"],
+    ["Renders", "Bedroom with fitted storage"],
+    ["Renders", "Wardrobe and integrated dressing area"],
+    ["Renders", "Bedroom lighting and artwork"],
+  ],
+});
+export const builtFacade = villa.images.find((frame) => frame.src.endsWith("/gallery-01/07.webp"))!;
+export const projects = [
+  villa,
+  project({
+    folder: "work/tri-pod-residence",
     title: "Tri-Pod Residence",
     location: "Ahmedabad",
     year: "2026",
-    type: "G+3 Residential",
+    type: "G+3 residence",
     category: "Exterior",
+    scope: "Façade design · Planning · Visualisation",
     summary:
-      "A controlled balance between vertical emphasis and fluid horizontal movement within a compact G+3 residential form. A continuous louvered element establishes hierarchy and privacy; curved balcony edges soften the mass with a rhythmic, floor-by-floor progression. Terracotta cladding layered against neutral concrete adds depth to the street-facing elevation.",
-    scope: "Facade · Planning · Visualisation",
-    tags: ["Terracotta Cladding", "Vertical Louvers", "Curved Balconies", "Twinmotion"],
-    image: render("work/tri-pod-residence/hero/hero.webp"),
-    ...imageSize(render("work/tri-pod-residence/hero/hero.webp")),
-    images: gallery("work/tri-pod-residence"),
-  },
-  {
-    title: "Harekrushna Villa",
-    location: "Radhanpur",
-    year: "2026",
-    type: "G+1 Villa",
-    category: "Exterior",
-    summary:
-      "Classical elements — decorative pediments, symmetrical proportions and columned verandahs — reinterpreted through modern construction. Architecture, complete structural development, interiors, custom detailing and construction documentation carried through to a completed, built residence.",
-    scope: "Architecture · Interior Design · Structural Design",
-    tags: ["Residential Villa", "Structural Design", "Interior Design", "Enscape"],
-    image: render("work/harekrushna-villa/hero/hero.webp"),
-    ...imageSize(render("work/harekrushna-villa/hero/hero.webp")),
-    images: gallery("work/harekrushna-villa"),
-  },
-  {
+      "On a compact corner plot in Ahmedabad, a screen of vertical louvres gives the balconies privacy from the street. Curved concrete edges wrap around the corner, framing the terracotta cladding on each floor.",
+    frames: [
+      ["Renders", "Corner view of the balconies and terracotta façade"],
+      ["Renders", "Street elevation and louvred screen"],
+      ["Drawings", "Front elevation and material references"],
+      ["Drawings", "Side elevation and balcony returns"],
+      ["Drawings", "Balcony edge and railing detail"],
+    ],
+  }),
+  project({
+    folder: "work/residence-03b",
     title: "Residence 03B",
     location: "Bengaluru",
     year: "2025",
-    type: "3BHK Residence · Design Proposal",
+    type: "Design proposal · 3BHK",
     category: "Interior",
+    scope: "Space planning · Interiors · Documentation",
     summary:
-      "A design proposal for a 3BHK urban residence — a warm contemporary language of layered timber, muted wall surfaces, soft upholstery, marble accents and controlled architectural lighting, developed from measured elevations and sections to rendered space.",
-    scope: "Interior Design · Space Planning · Documentation · Visualisation",
-    tags: ["Space Planning", "Design Documentation", "3ds Max", "Corona Renderer"],
-    image: render("work/residence-03b/hero/hero.webp"),
-    ...imageSize(render("work/residence-03b/hero/hero.webp")),
-    images: gallery("work/residence-03b"),
-  },
+      "For this Bengaluru apartment, we used a continuous stone ledge to bring the shelves, artwork and timber panels together. The elevations and sections show how these elements meet, from the depth of each shelf to the position of the concealed lighting.",
+    frames: [
+      ["Renders", "Living room with timber joinery and a stone ledge"],
+      ["Renders", "Window seating and the open shelves"],
+      ["Renders", "Stone coffee table and lounge chair"],
+      ["Renders", "Living room facing the windows"],
+      ["Drawings", "Living room wall, plan and section"],
+      ["Drawings", "Living room elevations and furniture layout"],
+      ["Renders", "Bedroom in timber and linen"],
+      ["Drawings", "Bedroom headboard elevation and details"],
+      ["Renders", "Botanical bedroom and window blinds"],
+      ["Renders", "Dressing mirror and built-in storage"],
+      ["Renders", "Bedroom media wall"],
+    ],
+  }),
 ];
-
-type Viz = { title: string; note: string; summary: string; image: string; images: string[] };
-
-const viz: Viz[] = [
-  {
-    title: "Living Room",
-    note: "Material & light study",
-    summary: "A controlled study of warm timber, soft daylight and layered seating composition.",
-    image: render("visualisation/living-room/hero/hero.webp"),
-    images: gallery("visualisation/living-room"),
-  },
-  {
-    title: "Dining Room",
-    note: "Material & light study",
-    summary: "Material and artwork variants tested under controlled lighting conditions.",
-    image: render("visualisation/dining-room/gallery-01/01.webp"),
-    images: gallery("visualisation/dining-room"),
-  },
-  {
-    title: "Bathroom",
-    note: "Material & light study",
-    summary: "A compact material study focused on stone, vanity joinery and reflective surfaces.",
-    image: render("visualisation/bath-room/gallery-01/01.webp"),
-    images: gallery("visualisation/bath-room"),
-  },
-];
-
-export const allWork: Project[] = [
-  ...projects,
-  ...viz.map((v) => ({
-    title: v.title,
-    location: "Visualisation Studio",
+function study(folder: string, title: string, summary: string, captions: string[]) {
+  return project({
+    folder: "visualisation/" + folder,
+    title,
+    summary,
+    location: "Studio study",
     year: "2026",
-    type: v.note,
-    category: "Visualisation" as const,
-    summary: v.summary,
-    scope: "Interior Visualisation",
-    image: v.image,
-    ...imageSize(v.image),
-    images: v.images,
-  })),
+    type: "Material & light study",
+    category: "Visualisation",
+    scope: "3D visualisation",
+    frames: captions.map((c) => ["Renders", c]),
+  });
+}
+export const studies = [
+  study(
+    "living-room",
+    "Living Room",
+    "Soft daylight falls across oak panelling and a curved sofa. Small accents of red recur in the seating, artwork and sculpture.",
+    [
+      "Living room in daylight",
+      "Lounge chair by the window",
+      "Sofa and timber panelling",
+      "Upholstery and sculpture",
+    ],
+  ),
+  study(
+    "dining-room",
+    "Dining Room",
+    "The same dining table seen under different lighting, with variations in artwork and wall finish.",
+    [
+      "Dining room and pendant lights",
+      "View from the end of the table",
+      "Dining wall with abstract artwork",
+      "Dining wall with warmer lighting",
+    ],
+  ),
+  study(
+    "bath-room",
+    "Bathroom",
+    "A compact vanity studies the contrast between dark stone, fluted joinery and light reflected in a wide mirror.",
+    [
+      "Stone vanity and shower enclosure",
+      "Fluted vanity and backlit mirror",
+      "Shower screen and stone finishes",
+    ],
+  ),
 ];
-
-export const filters: Filter[] = ["All", "Exterior", "Interior", "Visualisation"];
-
-export const navLinks: { href: string; label: string; filter?: Filter }[] = [
-  { href: "#work", label: "Work", filter: "All" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-];
-
-export const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/vrarchitechs/", handle: "@vrarchitechs" },
-  { label: "Pinterest", href: "https://in.pinterest.com/vr_architechs/", handle: "vr_architechs" },
-];
-
+export const allWork = [...projects, ...studies];
+export const findProject = (slug: unknown) => allWork.find((p) => p.slug === slug);
 export const contactEmail = "ahirvishnu111@gmail.com";
+export const socials = [
+  { label: "Instagram", href: "https://www.instagram.com/vrarchitechs/" },
+  { label: "Pinterest", href: "https://in.pinterest.com/vr_architechs/" },
+];

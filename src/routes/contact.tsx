@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { findProject } from "@/content/portfolio";
 import { ContactSection } from "@/components/site/ContactSection";
 import { SiteLayout } from "@/components/site/SiteChrome";
 import { seoHead } from "@/lib/seo";
@@ -13,14 +14,19 @@ const contactSeo = seoHead({
 });
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>) => {
+    const project = findProject(search["project"]);
+    return project ? { project: project.slug } : {};
+  },
   head: () => contactSeo,
   component: ContactPage,
 });
 
 function ContactPage() {
+  const { project } = Route.useSearch();
   return (
     <SiteLayout>
-      <ContactSection standalone />
+      <ContactSection key={project} standalone reference={project ?? ""} />
     </SiteLayout>
   );
 }

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteChrome";
-import { ServicesDetails, ServicesSection } from "@/components/site/Sections";
+import { ServicesSection } from "@/components/site/Sections";
 import { seoHead } from "@/lib/seo";
 
 const servicesSeo = seoHead({
@@ -21,7 +21,6 @@ function ServicesPage() {
   return (
     <SiteLayout>
       <ServicesSection standalone />
-      <ServicesDetails />
     </SiteLayout>
   );
 }

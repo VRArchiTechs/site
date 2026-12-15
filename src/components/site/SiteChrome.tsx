@@ -1,21 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { contactEmail, logoMark, socials, type Filter } from "@/content/portfolio";
+import { contactEmail, logoMark, socials } from "@/content/portfolio";
 import { Cursor } from "@/components/site/Cursor";
 
-const pageLinks: { label: string; href: string; to: "/work" | "/services" | "/about"; filter?: Filter }[] = [
-  { label: "Work", href: "#work", to: "/work", filter: "All" },
+const pageLinks: { label: string; href: string; to: "/work" | "/services" | "/about" }[] = [
+  { label: "Work", href: "#work", to: "/work" },
   { label: "Services", href: "#services", to: "/services" },
   { label: "About", href: "#about", to: "/about" },
 ];
 
-type HeaderProps = {
-  home: boolean;
-  onSelectFilter: ((filter: Filter) => void) | undefined;
-};
+type HeaderProps = { home: boolean };
 
-function SiteHeader({ home, onSelectFilter }: HeaderProps) {
+function SiteHeader({ home }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -35,10 +32,6 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const selectFilter = (filter?: Filter) => {
-    if (filter) onSelectFilter?.(filter);
-  };
-
   return (
     <>
       {menuOpen && (
@@ -54,14 +47,40 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
       >
         <div className="mx-auto grid h-16 max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 md:h-20 md:grid-cols-3 md:px-10">
           {home ? (
-            <a href="#top" className="flex min-w-0 items-center gap-3 text-bone" aria-label="VR ArchiTechs, back to top">
-              <img src={logoMark} alt="" width={36} height={36} decoding="async" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
-              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">VR ArchiTechs</span>
+            <a
+              href="#top"
+              className="flex min-w-0 items-center gap-3 text-bone"
+              aria-label="VR ArchiTechs, back to top"
+            >
+              <img
+                src={logoMark}
+                alt=""
+                width={36}
+                height={36}
+                decoding="async"
+                className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
+              />
+              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">
+                VR ArchiTechs
+              </span>
             </a>
           ) : (
-            <Link to="/" className="flex min-w-0 items-center gap-3 text-bone" aria-label="VR ArchiTechs, home">
-              <img src={logoMark} alt="" width={36} height={36} decoding="async" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
-              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">VR ArchiTechs</span>
+            <Link
+              to="/"
+              className="flex min-w-0 items-center gap-3 text-bone"
+              aria-label="VR ArchiTechs, home"
+            >
+              <img
+                src={logoMark}
+                alt=""
+                width={36}
+                height={36}
+                decoding="async"
+                className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
+              />
+              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">
+                VR ArchiTechs
+              </span>
             </Link>
           )}
 
@@ -71,7 +90,6 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={() => selectFilter(item.filter)}
                   className="link-underline text-xs tracking-[0.2em] text-bone/80 uppercase transition-colors hover:text-bone"
                 >
                   {item.label}
@@ -97,19 +115,23 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
               aria-expanded={menuOpen}
               className="-mr-2 p-2 text-bone md:hidden"
             >
-              {menuOpen ? <X className="h-6 w-6" strokeWidth={1.25} /> : <Menu className="h-6 w-6" strokeWidth={1.25} />}
+              {menuOpen ? (
+                <X className="h-6 w-6" strokeWidth={1.25} />
+              ) : (
+                <Menu className="h-6 w-6" strokeWidth={1.25} />
+              )}
             </button>
             {home ? (
               <a
                 href="#contact"
-                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[10px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[11px] sm:tracking-[0.2em] md:inline-flex"
+                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             ) : (
               <Link
                 to="/contact"
-                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[10px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[11px] sm:tracking-[0.2em] md:inline-flex"
+                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -129,7 +151,6 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
                     <a
                       href={item.href}
                       onClick={() => {
-                        selectFilter(item.filter);
                         setMenuOpen(false);
                       }}
                       className="block border-b border-bone/10 py-5 text-[26px] leading-none font-light tracking-[0.14em] text-bone uppercase transition-colors duration-300 hover:text-bone/55"
@@ -169,7 +190,11 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
             </ul>
             <ul className="mt-6 grid grid-cols-3 gap-2.5">
               {[
-                ...socials.map((social) => ({ label: social.label, href: social.href, external: true })),
+                ...socials.map((social) => ({
+                  label: social.label,
+                  href: social.href,
+                  external: true,
+                })),
                 { label: "Email", href: `mailto:${contactEmail}`, external: false },
               ].map((social) => (
                 <li key={social.label}>
@@ -177,7 +202,7 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
                     href={social.href}
                     target={social.external ? "_blank" : undefined}
                     rel={social.external ? "noreferrer" : undefined}
-                    className="flex items-center justify-center border border-bone/20 px-2 py-3 text-[10px] tracking-[0.16em] text-bone/80 uppercase transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-espresso"
+                    className="flex items-center justify-center border border-bone/20 px-2 py-3 text-[12px] tracking-[0.16em] text-bone/80 uppercase transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-espresso"
                   >
                     {social.label}
                   </a>
@@ -188,7 +213,7 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-4 flex items-center justify-center gap-2 bg-bone py-4 text-[11px] tracking-[0.24em] text-espresso uppercase"
+                className="mt-4 flex items-center justify-center gap-2 bg-bone py-4 text-[12px] tracking-[0.24em] text-espresso uppercase"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -196,7 +221,7 @@ function SiteHeader({ home, onSelectFilter }: HeaderProps) {
               <Link
                 to="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-4 flex items-center justify-center gap-2 bg-bone py-4 text-[11px] tracking-[0.24em] text-espresso uppercase"
+                className="mt-4 flex items-center justify-center gap-2 bg-bone py-4 text-[12px] tracking-[0.24em] text-espresso uppercase"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -217,10 +242,21 @@ const footerLinks = [
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-bone/10 bg-espresso py-10 text-bone/50">
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-5 text-[10px] tracking-[0.22em] uppercase md:grid-cols-3 md:items-center md:px-10">
-        <Link to="/" className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.3em] text-bone/80 transition-colors hover:text-bone">
-          <img src={logoMark} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 shrink-0 object-contain opacity-90" />
+    <footer className="border-t border-bone/10 bg-espresso py-10 text-bone/75">
+      <div className="mx-auto grid max-w-[1440px] gap-6 px-5 text-[12px] tracking-[0.14em] uppercase md:grid-cols-[1fr_auto_1fr] md:items-center md:px-10">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.3em] text-bone/80 transition-colors hover:text-bone"
+        >
+          <img
+            src={logoMark}
+            alt=""
+            width={24}
+            height={24}
+            loading="lazy"
+            decoding="async"
+            className="h-6 w-6 shrink-0 object-contain opacity-90"
+          />
           <span>VR ArchiTechs</span>
         </Link>
         <nav className="flex flex-wrap gap-6 md:justify-center" aria-label="Footer">
@@ -230,7 +266,9 @@ function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <span className="md:text-right">© {new Date().getFullYear()} VR ArchiTechs · Gandhinagar</span>
+        <span className="md:text-right">
+          © {new Date().getFullYear()} VR ArchiTechs · Gandhinagar
+        </span>
       </div>
     </footer>
   );
@@ -239,14 +277,13 @@ function SiteFooter() {
 type SiteLayoutProps = {
   children: ReactNode;
   home?: boolean;
-  onSelectFilter?: (filter: Filter) => void;
 };
 
-export function SiteLayout({ children, home = false, onSelectFilter }: SiteLayoutProps) {
+export function SiteLayout({ children, home = false }: SiteLayoutProps) {
   return (
     <div className="bg-background text-foreground">
       <Cursor />
-      <SiteHeader home={home} onSelectFilter={onSelectFilter} />
+      <SiteHeader home={home} />
       <main>{children}</main>
       <SiteFooter />
     </div>

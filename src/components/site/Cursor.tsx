@@ -14,17 +14,24 @@ export function Cursor() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setEnabled(true);
     document.body.classList.add("has-cursor");
-    let x = 0, y = 0, rx = 0, ry = 0, raf = 0, state = "";
+    let x = 0,
+      y = 0,
+      rx = 0,
+      ry = 0,
+      raf = 0,
+      state = "";
     const tick = () => {
       rx += (x - rx) * 0.13;
       ry += (y - ry) * 0.13;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      if (ring.current)
+        ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
       raf = Math.abs(x - rx) > 0.1 || Math.abs(y - ry) > 0.1 ? requestAnimationFrame(tick) : 0;
     };
     const move = (e: MouseEvent) => {
       x = e.clientX;
       y = e.clientY;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      if (dot.current)
+        dot.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       const t = e.target as HTMLElement;
       const view = !!t.closest?.("[data-cursor='view']");
       const link = !view && !!t.closest?.("a, button, input, select, textarea, [role='button']");
@@ -33,10 +40,14 @@ export function Cursor() {
       if (next !== state && dot.current && ring.current && label.current) {
         state = next;
         const ink = dark ? "var(--bone)" : "var(--forest-deep)";
-        const size = view ? 76 : link ? 44 : 30;
+        const size = view ? 56 : link ? 44 : 30;
         ring.current.style.width = ring.current.style.height = `${size}px`;
-        ring.current.style.borderColor = view ? "transparent" : `color-mix(in oklab, ${ink} ${dark ? 60 : 55}%, transparent)`;
-        ring.current.style.backgroundColor = view ? "color-mix(in oklab, var(--forest-deep) 88%, transparent)" : "transparent";
+        ring.current.style.borderColor = view
+          ? "transparent"
+          : `color-mix(in oklab, ${ink} ${dark ? 60 : 55}%, transparent)`;
+        ring.current.style.backgroundColor = view
+          ? "color-mix(in oklab, var(--forest-deep) 88%, transparent)"
+          : "transparent";
         label.current.style.opacity = view ? "1" : "0";
         dot.current.style.backgroundColor = ink;
         dot.current.style.opacity = view ? "0" : "1";
@@ -59,7 +70,12 @@ export function Cursor() {
       <div
         ref={dot}
         aria-hidden
-        style={{ width: 6, height: 6, backgroundColor: "var(--bone)", transition: `width .3s ${ease}, height .3s ${ease}, opacity .2s, background-color .3s` }}
+        style={{
+          width: 6,
+          height: 6,
+          backgroundColor: "var(--bone)",
+          transition: `width .3s ${ease}, height .3s ${ease}, opacity .2s, background-color .3s`,
+        }}
         className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full"
       />
       <div
@@ -73,7 +89,11 @@ export function Cursor() {
         }}
         className="pointer-events-none fixed left-0 top-0 z-[9998] flex items-center justify-center rounded-full"
       >
-        <span ref={label} style={{ opacity: 0, transition: "opacity .25s" }} className="text-[9px] font-medium tracking-[0.25em] text-bone uppercase">
+        <span
+          ref={label}
+          style={{ opacity: 0, transition: "opacity .25s" }}
+          className="text-[9px] font-medium tracking-[0.25em] text-bone uppercase"
+        >
           View
         </span>
       </div>

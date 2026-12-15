@@ -220,3 +220,31 @@
     transform-origin: left;
   }
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body.has-cursor dialog button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
