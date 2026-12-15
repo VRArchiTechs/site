@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import {
   filters,
@@ -55,15 +55,6 @@ export function HomeHero() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function PortfolioDownload() {
-  return (
-    <a className={action} href="/VR-ArchiTechs-Portfolio.pdf" download>
-      Download portfolio <span className="font-normal opacity-75">PDF</span>
-      <Download size={16} />
-    </a>
   );
 }
 
@@ -144,7 +135,7 @@ export function WorkSection({
             Selected <span className="font-medium">work</span>
           </Heading>
         </div>
-        {standalone ? (
+        {standalone && (
           <nav className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Filter projects">
             {filters.map((f) => (
               <Link
@@ -164,8 +155,6 @@ export function WorkSection({
               </Link>
             ))}
           </nav>
-        ) : (
-          <PortfolioDownload />
         )}
       </div>
       {items.length > 0 && (
@@ -178,8 +167,7 @@ export function WorkSection({
       {standalone && (
         <>
           {(filter === "All" || filter === "Visualisation") && <StudiesSection embedded />}
-          <div className="mt-14 flex flex-wrap justify-between gap-8 border-t pt-8">
-            <PortfolioDownload />
+          <div className="mt-14 flex justify-end border-t pt-8">
             <Link className={action} to="/contact">
               Start a project <ArrowUpRight size={18} />
             </Link>

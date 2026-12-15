@@ -1,53 +1,10 @@
 import { useState } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { contactEmail, socials, services, findProject } from "@/content/portfolio";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { contactEmail, findProject, socials } from "@/content/portfolio";
 
-/** Angled shadow facet: soft light and shadow planes following the V's diagonal, giving the wall depth with no literal letters. */
-function MonogramBackdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(112deg, transparent 0%, transparent 48%, color-mix(in oklab, var(--bone) 4.5%, transparent) 48.4%, color-mix(in oklab, var(--bone) 1.5%, transparent) 72%, transparent 92%)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(112deg, transparent 0%, transparent 78%, color-mix(in oklab, var(--espresso) 18%, transparent) 78.4%, color-mix(in oklab, var(--espresso) 28%, transparent) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 15% 20%, color-mix(in oklab, var(--bone) 4%, transparent), transparent 60%)",
-        }}
-      />
-    </div>
-  );
-}
+const phone = "+91 90999 51391";
+const digits = phone.replace(/\D/g, "");
 
-const fields = [
-  { name: "name", text: "Name", type: "text", hint: "Your name", required: true },
-  { name: "email", text: "Email", type: "email", hint: "you@example.com", required: true },
-  { name: "phone", text: "Phone", type: "tel", hint: "With country code", required: false },
-  {
-    name: "budget",
-    text: "Budget range",
-    type: "text",
-    hint: "Amount and currency",
-    required: false,
-  },
-  { name: "link", text: "Reference link", type: "url", hint: "https://…", required: false },
-];
-const label = "block text-xs uppercase tracking-[0.13em] text-bone/90";
-const control = "mt-3 block w-full bg-transparent text-base text-bone placeholder:text-bone/70";
-const button =
-  "inline-flex items-center justify-center gap-2 border border-bone/50 px-5 py-3 text-sm transition-colors hover:bg-linen hover:text-espresso";
 export function ContactSection({
   standalone = false,
   reference = "",
@@ -57,172 +14,110 @@ export function ContactSection({
 }) {
   const Heading = standalone ? "h1" : "h2";
   const related = findProject(reference);
-  const service = services.find((s) => s.filter === related?.category);
-  const [notice, setNotice] = useState("");
+  const [message, setMessage] = useState(
+    related ? `I’m interested in a project like ${related.title}. ` : "",
+  );
+  const body = encodeURIComponent(message.trim());
+  const subject = encodeURIComponent(
+    related ? `Enquiry about ${related.title}` : "Project enquiry",
+  );
+  const whatsapp = `https://wa.me/${digits}` + (body ? `?text=${body}` : "");
+  const email = `mailto:${contactEmail}?subject=${subject}` + (body ? `&body=${body}` : "");
+
   return (
     <section
       id="contact"
-      className={"relative overflow-hidden bg-forest-deep text-bone " + (standalone ? "pt-20" : "")}
+      aria-labelledby="contact-title"
+      className={
+        "relative isolate flex items-center overflow-hidden bg-forest-deep text-bone " +
+        (standalone ? "min-h-[calc(100svh-6.5rem)] pt-16 md:pt-20" : "")
+      }
     >
-      <MonogramBackdrop />
-      <div className="relative mx-auto grid max-w-[1520px] gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-2 lg:gap-14 lg:px-16">
-        <div>
-          <p className={label}>Get in touch</p>
-          <Heading className="mt-7 text-[clamp(1.7rem,7.9vw,3.9rem)] leading-[1.09] font-light tracking-[-0.05em] lg:text-[clamp(2rem,3.75vw,3.9rem)]">
-            Let’s design something
-            <br />
-            <span className="font-medium">timeless, together.</span>
-          </Heading>
-          <p className="mt-7 max-w-md text-lg leading-relaxed text-bone/85">
-            Tell us what you’re planning, where it’s located and when you’d like to begin.
-          </p>
-          <div className="mt-10 flex flex-col items-start gap-3 text-lg">
-            <a href={"mailto:" + contactEmail} className="hover:underline">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(115deg, transparent 54%, color-mix(in oklab, var(--bone) 5%, transparent) 54.2%, transparent 77%, color-mix(in oklab, var(--espresso) 19%, transparent) 77.2%, transparent)",
+        }}
+      />
+      <div className="mx-auto w-full max-w-[1520px] px-5 py-14 sm:py-20 md:px-10 lg:px-16 lg:py-24">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <div>
+            <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.22em] text-[oklch(0.84_0.07_82)]">
+              <span className="h-px w-12 bg-current" aria-hidden="true" />
+              Get in touch
+            </p>
+            <Heading
+              id="contact-title"
+              className="mt-6 text-[clamp(1.55rem,7.9vw,4.75rem)] font-light leading-[1.12] tracking-[-0.055em] lg:text-[clamp(2.6rem,4.4vw,4.2rem)]"
+            >
+              Let’s design something
+              <br />
+              <span className="font-serif text-[0.97em] italic tracking-[-0.045em] text-linen">
+                timeless, together.
+              </span>
+            </Heading>
+          </div>
+          <div className="min-w-0">
+            <label
+              htmlFor="project-message"
+              className="flex items-baseline justify-between gap-2 text-lg tracking-tight"
+            >
+              Your message <span className="text-sm tracking-normal text-bone/75">Optional</span>
+            </label>
+            <textarea
+              id="project-message"
+              name="message"
+              rows={2}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              maxLength={500}
+              placeholder="What do you have in mind?"
+              className="mt-3 block w-full resize-y rounded-none border-b border-bone/40 bg-transparent pb-3 text-base text-bone placeholder:text-bone/70 focus:border-bone focus:outline-none"
+            />
+            <div className="mt-6 flex gap-3">
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-bone px-3 text-sm font-medium text-forest-deep transition-colors hover:bg-linen sm:text-base"
+              >
+                <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" /> WhatsApp
+              </a>
+              <a
+                href={email}
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-bone/50 px-3 text-sm font-medium transition-colors hover:border-bone hover:bg-bone/10 sm:text-base"
+              >
+                <Mail size={18} strokeWidth={1.6} aria-hidden="true" /> Email
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-bone/25 pt-6 text-base text-bone/90 lg:mt-20">
+          <div className="flex flex-wrap gap-x-9 gap-y-2">
+            <a href={email} className="py-1 hover:underline underline-offset-4">
               {contactEmail}
             </a>
-            <a href="tel:+919099951391" className="hover:underline">
-              +91 90999 51391
+            <a href={"tel:+" + digits} className="py-1 hover:underline underline-offset-4">
+              {phone}
             </a>
-            <p className="text-base text-bone/85">Gandhinagar, Gujarat · Available worldwide</p>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-5 text-sm">
+          <div className="flex items-center gap-6 text-sm">
             {socials.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 hover:underline"
+                className="inline-flex items-center gap-1 py-2 hover:underline underline-offset-4"
               >
                 {s.label}
-                <ArrowUpRight size={16} />
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ))}
-            <a
-              href="https://wa.me/919099951391"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:underline"
-            >
-              WhatsApp <MessageCircle size={16} />
-            </a>
           </div>
         </div>
-        <form
-          className="grid content-start gap-x-6 gap-y-7 sm:grid-cols-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const data = new FormData(e.currentTarget);
-            const type = String(data.get("type") || "General");
-            const message = [
-              type,
-              ...fields.map((f) => (data.get(f.name) ? f.text + ": " + data.get(f.name) : "")),
-              String(data.get("message") || ""),
-            ]
-              .filter(Boolean)
-              .join("\n");
-            const target = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
-            if (target === "copy") {
-              navigator.clipboard?.writeText(message).then(
-                () => setNotice("Enquiry copied. Paste it into your email or chat."),
-                () => setNotice("Copy unavailable. Please select the details manually."),
-              );
-              if (!navigator.clipboard)
-                setNotice("Copy unavailable. Please select the details manually.");
-              return;
-            }
-            setNotice(
-              "Complete sending in your app. If it didn’t open, copy your enquiry and use the contact details here.",
-            );
-            if (target === "whatsapp")
-              window.open(
-                "https://wa.me/919099951391?text=" + encodeURIComponent(message),
-                "_blank",
-                "noopener,noreferrer",
-              );
-            else
-              window.location.href =
-                "mailto:" +
-                contactEmail +
-                "?subject=" +
-                encodeURIComponent(type + " enquiry") +
-                "&body=" +
-                encodeURIComponent(message);
-          }}
-        >
-          {fields.map((f) => (
-            <label key={f.name} className="min-w-0 border-b border-bone/40 pb-3">
-              <span className={label}>
-                {f.text}
-                {!f.required && (
-                  <small className="ml-2 text-xs tracking-normal normal-case opacity-85">
-                    Optional
-                  </small>
-                )}
-              </span>
-              <input
-                type={f.type}
-                name={f.name}
-                className={control}
-                required={f.required}
-                placeholder={f.hint}
-                maxLength={f.type === "url" ? 300 : 100}
-              />
-            </label>
-          ))}
-          <label className="min-w-0 border-b border-bone/40 pb-3">
-            <span className={label}>Project type</span>
-            <select
-              defaultValue={service?.name ?? ""}
-              name="type"
-              className={control + " [&>option]:text-espresso"}
-            >
-              <option value="">Choose a service</option>
-              {services.map((s) => (
-                <option key={s.name}>{s.name}</option>
-              ))}
-              <option>Other</option>
-            </select>
-          </label>
-          <label className="border-b border-bone/40 pb-2 sm:col-span-2">
-            <span className={label}>Tell us about your project</span>
-            <textarea
-              name="message"
-              placeholder="Location, size and timeline…"
-              defaultValue={
-                related ? "I’m interested in a project like " + related.title + ". " : ""
-              }
-              rows={3}
-              maxLength={750}
-              required
-              className={control}
-            />
-          </label>
-          <div className="sm:col-span-2">
-            <p className="mb-4 text-sm text-bone/85">
-              Review your draft and press Send in your email app or WhatsApp.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <button className={button + " bg-bone text-espresso"} value="email" type="submit">
-                Open email <ArrowUpRight size={17} />
-              </button>
-              <button className={button} value="whatsapp" type="submit">
-                Open WhatsApp <MessageCircle size={17} />
-              </button>
-              <button
-                className="p-2 text-sm underline underline-offset-4"
-                value="copy"
-                type="submit"
-                formNoValidate
-              >
-                Copy enquiry
-              </button>
-            </div>
-            <p className="mt-3 text-sm" role="status">
-              {notice}
-            </p>
-          </div>
-        </form>
       </div>
     </section>
   );
