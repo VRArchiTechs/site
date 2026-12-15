@@ -9,6 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 
+@custom-variant compact-landscape (@media (min-width: 34rem) and (max-width: 64rem) and (max-height: 32rem));
 @custom-variant dark (&:is(.dark *));
 @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
 

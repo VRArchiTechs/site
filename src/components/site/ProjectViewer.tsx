@@ -14,7 +14,7 @@ function Lightbox({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const area = useRef<HTMLDivElement>(null);
-  const touch = useRef<number | null>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(start);
   const [zoom, setZoom] = useState(false);
   const image = items[index]!;
@@ -44,14 +44,14 @@ function Lightbox({
       className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-espresso text-bone backdrop:bg-espresso"
     >
       <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto]">
-        <div className="flex items-center justify-between gap-2 px-4 py-3 md:px-10">
+        <div className="flex items-center justify-between gap-2 px-4 py-3 md:px-10 compact-landscape:py-0">
           <span className={label}>
             {image.kind} · {index + 1}/{items.length}
           </span>
           <div className="flex gap-2">
             <button
               type="button"
-              className="inline-flex items-center gap-2 p-3"
+              className="inline-flex touch-manipulation items-center gap-2 p-3"
               onClick={() => setZoom(!zoom)}
             >
               {zoom ? <ZoomOut /> : <ZoomIn />}
@@ -63,23 +63,31 @@ function Lightbox({
           </div>
         </div>
         <div
-          className="overflow-auto overscroll-contain"
+          className={"overflow-auto overscroll-contain " + (zoom ? "" : "touch-pinch-zoom")}
           ref={area}
           tabIndex={0}
           onTouchStart={(e) => {
-            touch.current = e.touches.length === 1 ? e.touches[0]!.clientX : null;
+            const point = e.touches[0]!;
+            touch.current = e.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+          }}
+          onTouchCancel={() => {
+            touch.current = null;
           }}
           onTouchEnd={(e) => {
             if (zoom || touch.current === null) return;
-            const delta = touch.current - e.changedTouches[0]!.clientX;
-            if (Math.abs(delta) > 60) step(delta > 0 ? 1 : -1);
+            const end = e.changedTouches[0]!;
+            const dx = touch.current.x - end.clientX;
+            const dy = touch.current.y - end.clientY;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) step(dx > 0 ? 1 : -1);
             touch.current = null;
           }}
         >
           <button
             type="button"
             aria-label={zoom ? "Fit image" : "Enlarge image"}
-            className={"block " + (zoom ? "h-[200%] w-[200%] min-w-[1200px]" : "size-full")}
+            className={
+              "block " + (zoom ? "h-[200%] w-[200%] min-h-[900px] min-w-[1200px]" : "size-full")
+            }
             onClick={() => setZoom(!zoom)}
           >
             <img
@@ -92,7 +100,7 @@ function Lightbox({
             />
           </button>
         </div>
-        <div className="flex items-center justify-between gap-3 px-4 py-4 md:px-10">
+        <div className="flex items-center justify-between gap-3 px-4 py-4 md:px-10 compact-landscape:py-0">
           {items.length > 1 && (
             <button
               type="button"

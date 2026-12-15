@@ -24,7 +24,7 @@ export function HomeHero() {
   return (
     <section
       id="top"
-      className="relative h-[100svh] min-h-[530px] overflow-hidden bg-espresso text-bone"
+      className="relative h-[100svh] min-h-[530px] compact-landscape:min-h-[300px] overflow-hidden bg-espresso text-bone"
     >
       <img
         src={heroSrc}
@@ -38,17 +38,21 @@ export function HomeHero() {
       />
       <div className="absolute inset-0 bg-linear-to-t from-espresso/85 via-espresso/10 to-espresso/50" />
       <div className="absolute inset-0 bg-linear-to-r from-espresso/35 to-transparent" />
-      <div className={wrap + " relative flex h-full flex-col justify-end pb-9 md:pb-12"}>
-        <p className="mb-6 text-[11px] font-medium tracking-[0.13em] uppercase sm:text-xs sm:tracking-[0.22em]">
+      <div
+        className={
+          wrap + " relative flex h-full flex-col justify-end pb-9 md:pb-12 compact-landscape:pb-3"
+        }
+      >
+        <p className="mb-6 compact-landscape:mb-3 text-[11px] font-medium tracking-[0.13em] uppercase sm:text-xs sm:tracking-[0.22em]">
           Architecture · Interiors · Visualisation
         </p>
-        <h1 className="text-[clamp(2.35rem,10.6vw,7.5rem)] leading-[1.01] font-light tracking-[-0.06em] sm:text-[clamp(3rem,7.6vw,7.5rem)]">
+        <h1 className="text-[clamp(2.35rem,10.6vw,7.5rem)] leading-[1.01] font-light tracking-[-0.06em] sm:text-[clamp(3rem,7.6vw,7.5rem)] compact-landscape:text-[min(7vw,14svh)]">
           From the first line
           <br />
           to the <span className="font-medium">final detail.</span>
         </h1>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-bone/40 pt-5 md:mt-16">
-          <a href="#work" className={label + " flex items-center gap-3"}>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-bone/40 pt-5 md:mt-16 compact-landscape:mt-5 compact-landscape:pt-1">
+          <a href="#work" className={label + " flex min-h-11 items-center gap-3"}>
             Explore selected work <ArrowDown size={18} />
           </a>
           <span className="text-sm text-bone/90">Gandhinagar, Gujarat</span>
@@ -281,7 +285,7 @@ export function Comparison({ detail = false }: { detail?: boolean }) {
               </span>
             </div>
             <input
-              className="absolute inset-0 m-0 h-full w-full cursor-ew-resize opacity-0"
+              className="absolute inset-0 m-0 h-full w-full touch-pan-y touch-pinch-zoom cursor-ew-resize opacity-0"
               aria-label="Reveal the design render"
               aria-valuetext={position + "% render, " + (100 - position) + "% built"}
               type="range"

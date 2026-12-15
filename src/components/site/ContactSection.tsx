@@ -30,7 +30,7 @@ export function ContactSection({
       aria-labelledby="contact-title"
       className={
         "relative isolate flex items-center overflow-hidden bg-forest-deep text-bone " +
-        (standalone ? "min-h-[calc(100svh-6.5rem)] pt-16 md:pt-20" : "")
+        (standalone ? "pt-16 md:pt-20" : "")
       }
     >
       <div
@@ -41,8 +41,8 @@ export function ContactSection({
             "linear-gradient(115deg, transparent 54%, color-mix(in oklab, var(--bone) 5%, transparent) 54.2%, transparent 77%, color-mix(in oklab, var(--espresso) 19%, transparent) 77.2%, transparent)",
         }}
       />
-      <div className="mx-auto w-full max-w-[1520px] px-5 py-14 sm:py-20 md:px-10 lg:px-16 lg:py-24">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <div className="mx-auto w-full max-w-[1520px] px-5 py-10 sm:py-16 md:px-10 lg:px-16 lg:py-24 compact-landscape:py-6">
+        <div className="grid items-end gap-10 sm:gap-16 md:gap-20 lg:landscape:grid-cols-[1.35fr_1fr] lg:landscape:gap-16 compact-landscape:grid-cols-2 compact-landscape:items-center compact-landscape:gap-6">
           <div>
             <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.22em] text-[oklch(0.84_0.07_82)]">
               <span className="h-px w-12 bg-current" aria-hidden="true" />
@@ -50,7 +50,7 @@ export function ContactSection({
             </p>
             <Heading
               id="contact-title"
-              className="mt-6 text-[clamp(1.55rem,7.9vw,4.75rem)] font-light leading-[1.12] tracking-[-0.055em] lg:text-[clamp(2.6rem,4.4vw,4.2rem)]"
+              className="mt-6 text-[clamp(1.55rem,7.9vw,4.75rem)] font-light leading-[1.12] tracking-[-0.055em] lg:landscape:text-[clamp(2.6rem,4.4vw,4.2rem)] compact-landscape:mt-4 compact-landscape:text-[4vw]"
             >
               Let’s design something
               <br />
@@ -74,9 +74,9 @@ export function ContactSection({
               onChange={(event) => setMessage(event.target.value)}
               maxLength={500}
               placeholder="What do you have in mind?"
-              className="mt-3 block w-full resize-y rounded-none border-b border-bone/40 bg-transparent pb-3 text-base text-bone placeholder:text-bone/70 focus:border-bone focus:outline-none"
+              className="mt-3 block w-full resize-none can-hover:resize-y rounded-none border-b border-bone/40 bg-transparent pb-3 text-base text-bone placeholder:text-bone/70 focus:border-bone focus:outline-none"
             />
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex gap-3 compact-landscape:mt-4">
               <a
                 href={whatsapp}
                 target="_blank"
@@ -94,12 +94,18 @@ export function ContactSection({
             </div>
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-bone/25 pt-6 text-base text-bone/90 lg:mt-20">
-          <div className="flex flex-wrap gap-x-9 gap-y-2">
-            <a href={email} className="py-1 hover:underline underline-offset-4">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-bone/25 pt-4 text-base text-bone/90 sm:mt-14 md:mt-20 md:pt-6 compact-landscape:mt-6 compact-landscape:pt-3">
+          <div className="flex flex-wrap gap-x-6 lg:gap-x-9">
+            <a
+              href={email}
+              className="inline-flex min-h-11 items-center hover:underline underline-offset-4"
+            >
               {contactEmail}
             </a>
-            <a href={"tel:+" + digits} className="py-1 hover:underline underline-offset-4">
+            <a
+              href={"tel:+" + digits}
+              className="inline-flex min-h-11 items-center hover:underline underline-offset-4"
+            >
               {phone}
             </a>
           </div>
@@ -110,7 +116,7 @@ export function ContactSection({
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 py-2 hover:underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-1 hover:underline underline-offset-4"
               >
                 {s.label}
                 <ArrowUpRight size={15} aria-hidden="true" />

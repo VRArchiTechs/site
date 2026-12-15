@@ -28,8 +28,14 @@ function SiteHeader({ home }: HeaderProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const closeMenu = () => setMenuOpen(false);
+    wide.addEventListener("change", closeMenu);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      wide.removeEventListener("change", closeMenu);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   return (
@@ -84,13 +90,16 @@ function SiteHeader({ home }: HeaderProps) {
             </Link>
           )}
 
-          <nav className="hidden justify-center gap-9 md:flex" aria-label="Main navigation">
+          <nav
+            className="hidden justify-center gap-5 md:flex lg:gap-9"
+            aria-label="Main navigation"
+          >
             {pageLinks.map((item) =>
               home ? (
                 <a
                   key={item.label}
                   href={item.href}
-                  className="link-underline text-xs tracking-[0.2em] text-bone/80 uppercase transition-colors hover:text-bone"
+                  className="link-underline inline-flex min-h-11 items-center text-xs tracking-[0.2em] text-bone/80 uppercase transition-colors hover:text-bone"
                 >
                   {item.label}
                 </a>
@@ -98,7 +107,7 @@ function SiteHeader({ home }: HeaderProps) {
                 <Link
                   key={item.label}
                   to={item.to}
-                  className="link-underline text-xs tracking-[0.2em] text-bone/80 uppercase transition-colors hover:text-bone"
+                  className="link-underline inline-flex min-h-11 items-center text-xs tracking-[0.2em] text-bone/80 uppercase transition-colors hover:text-bone"
                   activeProps={{ className: "text-bone" }}
                 >
                   {item.label}
@@ -113,7 +122,7 @@ function SiteHeader({ home }: HeaderProps) {
               onClick={() => setMenuOpen((value) => !value)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="-mr-2 p-2 text-bone md:hidden"
+              className="-mr-2.5 p-2.5 text-bone md:hidden"
             >
               {menuOpen ? (
                 <X className="h-6 w-6" strokeWidth={1.25} />
@@ -124,14 +133,14 @@ function SiteHeader({ home }: HeaderProps) {
             {home ? (
               <a
                 href="#contact"
-                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
+                className="hidden min-h-11 shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             ) : (
               <Link
                 to="/contact"
-                className="hidden shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
+                className="hidden min-h-11 shrink-0 items-center gap-2 bg-bone px-3 py-2.5 text-[12px] tracking-[0.16em] text-espresso uppercase transition-colors hover:bg-forest hover:text-bone sm:px-5 sm:text-[12px] sm:tracking-[0.2em] md:inline-flex"
               >
                 Start a Project <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -202,7 +211,7 @@ function SiteHeader({ home }: HeaderProps) {
                     href={social.href}
                     target={social.external ? "_blank" : undefined}
                     rel={social.external ? "noreferrer" : undefined}
-                    className="flex items-center justify-center border border-bone/20 px-2 py-3 text-[12px] tracking-[0.16em] text-bone/80 uppercase transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-espresso"
+                    className="flex items-center justify-center min-h-11 border border-bone/20 px-1 py-3 text-[11px] tracking-[0.06em] sm:text-xs sm:tracking-[0.16em] text-bone/80 uppercase transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-espresso"
                   >
                     {social.label}
                   </a>
@@ -242,11 +251,11 @@ const footerLinks = [
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-bone/10 bg-espresso py-10 text-bone/75">
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-5 text-[12px] tracking-[0.14em] uppercase md:grid-cols-[1fr_auto_1fr] md:items-center md:px-10">
+    <footer className="border-t border-bone/10 bg-espresso py-6 text-bone/75 lg:py-8">
+      <div className="mx-auto grid max-w-[1440px] gap-x-6 gap-y-3 px-5 text-[11px] tracking-[0.09em] uppercase sm:text-xs sm:tracking-[0.14em] md:grid-cols-[1fr_auto] md:items-center md:px-10 lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.3em] text-bone/80 transition-colors hover:text-bone"
+          className="inline-flex min-h-11 items-center gap-2.5 text-xs font-medium tracking-[0.3em] text-bone/80 transition-colors hover:text-bone"
         >
           <img
             src={logoMark}
@@ -259,14 +268,18 @@ function SiteFooter() {
           />
           <span>VR ArchiTechs</span>
         </Link>
-        <nav className="flex flex-wrap gap-6 md:justify-center" aria-label="Footer">
+        <nav className="flex flex-wrap gap-x-3 sm:gap-x-6 md:justify-center" aria-label="Footer">
           {footerLinks.map(([to, label]) => (
-            <Link key={label} to={to} className="transition-colors hover:text-bone">
+            <Link
+              key={label}
+              to={to}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-bone"
+            >
               {label}
             </Link>
           ))}
         </nav>
-        <span className="md:text-right">
+        <span className="text-balance md:col-span-2 lg:col-span-1 lg:text-right">
           © {new Date().getFullYear()} VR ArchiTechs · Gandhinagar
         </span>
       </div>
@@ -281,10 +294,10 @@ type SiteLayoutProps = {
 
 export function SiteLayout({ children, home = false }: SiteLayoutProps) {
   return (
-    <div className="bg-background text-foreground">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <Cursor />
       <SiteHeader home={home} />
-      <main>{children}</main>
+      <main className="flex-1 has-[#contact:only-child]:grid">{children}</main>
       <SiteFooter />
     </div>
   );
