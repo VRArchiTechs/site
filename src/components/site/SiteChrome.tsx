@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { contactEmail, logoMark, socials } from "@/content/portfolio";
+import { contactEmail, logo, socials } from "@/content/portfolio";
 import { Cursor } from "@/components/site/Cursor";
 
 const pageLinks: { label: string; href: string; to: "/work" | "/services" | "/about" }[] = [
@@ -59,16 +59,13 @@ function SiteHeader({ home }: HeaderProps) {
               aria-label="VR ArchiTechs, back to top"
             >
               <img
-                src={logoMark}
+                src={logo}
                 alt=""
-                width={36}
-                height={36}
+                width={104}
+                height={48}
                 decoding="async"
-                className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
+                className="h-auto w-[88px] shrink-0 md:w-[104px]"
               />
-              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">
-                VR ArchiTechs
-              </span>
             </a>
           ) : (
             <Link
@@ -77,16 +74,13 @@ function SiteHeader({ home }: HeaderProps) {
               aria-label="VR ArchiTechs, home"
             >
               <img
-                src={logoMark}
+                src={logo}
                 alt=""
-                width={36}
-                height={36}
+                width={104}
+                height={48}
                 decoding="async"
-                className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
+                className="h-auto w-[88px] shrink-0 md:w-[104px]"
               />
-              <span className="truncate text-xs font-medium tracking-[0.16em] uppercase sm:text-sm sm:tracking-[0.18em]">
-                VR ArchiTechs
-              </span>
             </Link>
           )}
 
@@ -255,18 +249,18 @@ function SiteFooter() {
       <div className="mx-auto grid max-w-[1440px] gap-x-6 gap-y-3 px-5 text-[11px] tracking-[0.09em] uppercase sm:text-xs sm:tracking-[0.14em] md:grid-cols-[1fr_auto] md:items-center md:px-10 lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
+          aria-label="VR ArchiTechs, home"
           className="inline-flex min-h-11 items-center gap-2.5 text-xs font-medium tracking-[0.3em] text-bone/80 transition-colors hover:text-bone"
         >
           <img
-            src={logoMark}
+            src={logo}
             alt=""
-            width={24}
-            height={24}
+            width={84}
+            height={39}
             loading="lazy"
             decoding="async"
-            className="h-6 w-6 shrink-0 object-contain opacity-90"
+            className="h-auto w-[84px] shrink-0"
           />
-          <span>VR ArchiTechs</span>
         </Link>
         <nav className="flex flex-wrap gap-x-3 sm:gap-x-6 md:justify-center" aria-label="Footer">
           {footerLinks.map(([to, label]) => (
