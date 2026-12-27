@@ -1,6 +1,6 @@
 import { gallery, imageSize, render } from "./renders";
 
-export const logoMark = render("logo-mark.webp");
+export const logo = render("logo.svg");
 export const heroImage = render("landing/landing-image.webp");
 export const portraitImage = render("profile/vishnu.webp");
 export const heroAlt = "A sunlit living room with a curved sofa, oak panelling and red sculpture";
