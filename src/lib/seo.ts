@@ -1,4 +1,4 @@
-export const SITE_URL = "https://vrarchitechs.pages.dev";
+export const SITE_URL = "https://vrarchitechs.in";
 
 type SeoInput = {
   title: string;
